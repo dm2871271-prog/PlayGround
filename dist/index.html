@@ -1,0 +1,44 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no, viewport-fit=cover" />
+  <meta name="theme-color" content="#071b20" />
+  <meta name="description" content="FREEFIRE BANGLADESH — drop into the delta. A 3D battle royale experience." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icon.svg" type="image/svg+xml" />
+  <title>FREEFIRE BANGLADESH</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700;800;900&family=DM+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <div id="world"></div>
+  <div class="grain"></div>
+  <header class="topbar">
+    <a class="brand" href="#" aria-label="Freefire Bangladesh home"><span class="brand-mark">F<span>B</span></span><span class="brand-name">FREEFIRE <b>BANGLADESH</b></span></a>
+    <div class="top-actions"><span class="connection"><i></i><span id="connection-label">ONLINE</span></span><button class="icon-btn" id="sound-btn" title="Toggle sound">♫</button><button class="lang-btn" id="lang-btn">বাংলা</button><button class="profile" id="profile-btn"><span class="profile-avatar">R</span><span class="profile-copy"><b>Rafi_07</b><small>LV. 24 · GOLD III</small></span><span class="chevron">⌄</span></button></div>
+  </header>
+  <main id="lobby" class="lobby">
+    <section class="hero-copy"><div class="eyebrow"><span class="eyebrow-line"></span> SEASON 04 <span class="eyebrow-dot">/</span> THE MONSOON</div><h1>THE DELTA<br /><em>IS YOURS.</em></h1><p class="hero-desc">One island. Fifty survivors. Make your mark<br class="desktop" /> where the rivers meet the sea.</p><div class="season-tag"><span class="season-icon">✳</span><span><b>DELTA AWAKENING</b><small>NEW SEASON · 12 DAYS LEFT</small></span><span class="season-arrow">↗</span></div></section>
+    <section class="lobby-bottom"><div class="mode-card"><div class="mode-top"><span class="mode-icon">◈</span><span class="mode-label">BATTLE ROYALE</span><span class="mode-live"><i></i> LIVE</span></div><div class="mode-main"><div><h2>RANKED<br />SQUAD</h2><p>50 survivors · Last squad standing</p></div><span class="mode-rank">III</span></div><div class="mode-meta"><span>◉ &nbsp; DELTA ISLAND</span><span>✦ &nbsp; +24 RP</span></div></div><div class="play-block"><div class="queue-status"><span class="queue-pulse"></span><span id="queue-copy">READY FOR DEPLOYMENT</span><span class="queue-players">◉ <b id="players-count">50</b> / 50</span></div><button id="play-btn" class="play-btn"><span class="play-btn-content"><b id="play-label">DEPLOY</b><small>ENTER THE BATTLE</small></span><span class="play-arrow">➜</span></button><div class="play-note">⌁ &nbsp; MATCHMAKING <b>0:42</b> &nbsp; · &nbsp; ASIA SERVER</div></div><div class="daily-card"><div class="daily-head"><span>FIELD NOTES</span><span>01 / 03</span></div><div class="daily-title">A NEW<br />FRONTIER.</div><p>Explore the living delta.<br />Every match writes a new story.</p><div class="daily-art"><span class="art-sun"></span><span class="art-river"></span><span class="art-palm">♧</span></div><div class="daily-dots"><i class="active"></i><i></i><i></i></div></div></section>
+    <nav class="bottom-nav"><button class="nav-item active"><span>⌂</span> HOME</button><button class="nav-item" data-toast="Squad room is ready to find your friends."><span>♙</span> SQUAD <i class="nav-badge">2</i></button><button class="nav-item" data-toast="Your profile is looking sharp, Rafi."><span>◉</span> PROFILE</button><button class="nav-item" data-toast="Your collection is coming soon."><span>▧</span> VAULT</button><div class="nav-spacer"></div><span class="event-pill">✦ &nbsp; FREE REWARD</span></nav>
+    <aside class="side-rail"><button class="rail-item" data-toast="Friends list — 3 online"><span>♧</span><i class="rail-dot"></i><small>FRIENDS</small></button><button class="rail-item" data-toast="Season missions updated"><span>▤</span><small>MISSIONS</small></button><button class="rail-item" data-toast="Customize your original Delta Runner outfit"><span>♙</span><small>ARMORY</small></button></aside>
+  </main>
+  <section id="game-hud" class="game-hud hidden">
+    <div class="hud-top"><button class="hud-back" id="back-btn">‹ <span>LOBBY</span></button><div class="zone-pill"><span class="zone-icon">◎</span><span><b>SAFE ZONE</b><small id="zone-timer">01:42</small></span></div><div class="match-pill"><span>◉</span><b id="alive-count">50</b><small>ALIVE</small><i></i><b id="kill-count">0</b><small>KILLS</small></div></div>
+    <div class="mini-map"><canvas id="minimap" width="180" height="180"></canvas><span class="map-label">DELTA ISLAND</span></div>
+    <div class="objective"><span class="objective-icon">⌖</span><span><b>SAFE ZONE</b><small>Move to the marked area</small></span></div>
+    <div class="player-stats"><div class="stat-icon">✚</div><div class="stat-bars"><div class="health-line"><span>HP</span><div class="bar"><i id="health-bar"></i></div><b id="health-value">100</b></div><div class="armor-line"><span>VEST</span><div class="bar"><i></i></div><b>60</b></div></div></div>
+    <div class="weapon"><span class="weapon-art">╱</span><span><b>DELTA-9</b><small>ASSAULT RIFLE · AUTO</small></span><strong id="ammo">30 <i>/ 120</i></strong><button id="reload-btn">↻</button></div>
+    <div class="crosshair"><i></i><i></i><i></i><i></i><b></b></div>
+    <div class="controls-tip" id="controls-tip">WASD MOVE <i>·</i> SPACE JUMP <i>·</i> CLICK FIRE <i>·</i> E VEHICLE</div>
+    <div class="mobile-controls"><div class="joystick" id="joystick"><div class="joy-knob"></div></div><button class="jump-touch" id="jump-touch">↑</button><button class="fire-touch" id="fire-touch">✦</button><button class="drive-touch" id="drive-touch">E</button></div>
+    <div id="game-message" class="game-message hidden"><span>✦</span><b>BOOYAH!</b><small>THE DELTA IS YOURS</small><button id="return-btn">BACK TO LOBBY</button></div>
+  </section>
+  <div id="toast" class="toast"></div>
+  <div id="offline-banner" class="offline-banner hidden">⚠ INTERNET CONNECTION LOST <small>Reconnecting to the Delta server…</small></div>
+  <script type="module" src="./game.js"></script>
+</body>
+</html>

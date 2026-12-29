@@ -3,8 +3,8 @@ import { readFile } from 'node:fs/promises';
 import { extname, resolve, sep } from 'node:path';
 import { WebSocketServer } from 'ws';
 
-const ROOT = process.cwd();
-const PORT = Number(process.env.PORT || 8787);
+const ROOT = resolve(process.env.STATIC_DIR || 'dist');
+const PORT = Number(process.env.PORT || 3000);
 const MAX_PLAYERS = 50;
 const MIME = { '.html':'text/html; charset=utf-8', '.js':'text/javascript; charset=utf-8', '.css':'text/css; charset=utf-8', '.json':'application/json; charset=utf-8', '.svg':'image/svg+xml' };
 const http = createServer(async (req, res) => {
